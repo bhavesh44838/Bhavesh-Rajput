@@ -46,14 +46,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install Dependencies
-        run: |
-          pip install pytest ruff
+        run: pip install pytest ruff
 
       - name: Run Ruff
         run: ruff check .
 
       - name: Run Smoke Tests
-        run: p 
+        run: python -m pytest smoke_test/ -v 
         # Job 3: Deployment
   deploy:
     name: SSH Deployment
