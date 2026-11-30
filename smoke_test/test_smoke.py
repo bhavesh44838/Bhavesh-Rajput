@@ -1,14 +1,7 @@
 
 import pytest
 
-from app import (
-    addition,
-    subtraction,
-    multiplication,
-    division,
-    power,
-    square_root
-)
+from app import addition, division, multiplication, power, square_root, subtraction
 
 
 def test_addition():
