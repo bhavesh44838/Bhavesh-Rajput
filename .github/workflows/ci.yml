@@ -77,6 +77,4 @@ jobs:
             hostname
             uptimeython -m pytest smoke_test/ -v 
         
-          whoami
-          hostname
-          uptime
+          
