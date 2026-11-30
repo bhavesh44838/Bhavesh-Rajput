@@ -54,3 +54,25 @@ jobs:
 
       - name: Run Smoke Tests
         run: python -m pytest smoke_test/ -v
+
+  deploy:
+    name: SSH Deployment
+    runs-on: ubuntu-latest
+    needs: testing
+
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+
+    steps:
+      - name: Connect to VM and Check Uptime
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ vars.SERVER_IP }}
+          username: ${{ vars.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ vars.SERVER_PORT }}
+          fingerprint: ${{ vars.SERVER_HOST_FINGERPRINT }}
+          script: |
+            echo "Connected to VM successfully"
+            whoami
+            hostname
+            uptime
