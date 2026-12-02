@@ -38,7 +38,7 @@ jobs:
       - name: Run Smoke Tests
         run: python -m pytest smoke_test/ -v
 
-   deploy:
+  deploy:
     name: SSH Deployment
     runs-on: ubuntu-latest
     needs: testing
